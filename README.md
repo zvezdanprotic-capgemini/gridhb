@@ -49,6 +49,33 @@ The installable test APK is [app-debug.apk](./app/build/outputs/apk/debug/app-de
 
 Do not install the Android test-runner APK or the unsigned release APK. The file to install now is **app-debug.apk**.
 
+### Option C: Install over USB from Windows
+
+1. Follow the [Windows build instructions](#windows-powershell) to install the Android SDK Platform-Tools and build the APK.
+2. Connect the phone with a **data-capable** USB cable and unlock it.
+3. On the phone, enable **Developer options** by tapping **Build number** seven times in Settings > About phone (menus vary by manufacturer), then enable **USB debugging**.
+4. Open **PowerShell** in the project folder and run:
+
+   ```powershell
+   $ADB = "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe"
+   & $ADB devices
+   ```
+
+   If your SDK is installed elsewhere, change `$ADB` to that SDK's `platform-tools\adb.exe` path.
+
+5. Accept the USB debugging prompt on the phone **only if it is your own trusted computer**. Run `& $ADB devices` again; the phone should be listed as `device`, not `unauthorized`.
+6. Install the APK:
+
+   ```powershell
+   & $ADB -d install -r ".\app\build\outputs\apk\debug\app-debug.apk"
+   ```
+
+7. Open **AntiHB (test)** on the phone. You can turn USB debugging off again afterward; the app works without it.
+
+If the phone is not listed, check the cable and USB mode, and install the manufacturer's Windows USB driver if required. `-d` selects a physical phone; if several phones are attached, replace it with `-s YOUR_DEVICE_SERIAL`.
+
+If Android reports a signing-certificate mismatch, use an APK signed with the original installation's key. **Do not uninstall the existing app to bypass the error**, because that deletes its journal data.
+
 ## First use
 
 - **Add data** > **Add food**, **Add drinks** or **Add heartburn**.
