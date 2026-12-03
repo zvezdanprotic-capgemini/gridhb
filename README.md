@@ -6,7 +6,7 @@ A private, offline Android journal for food, drinks and heartburn. Record times,
 
 ## Install on your phone
 
-The installable test APK is [app-debug.apk](./app/build/outputs/apk/debug/app-debug.apk). It appears on the phone as **AntiHB (test)**. This is a working application, not a navigation demo. The owner chose a test APK for now; a permanent owner-signed release is a separate step.
+The installable test APK is [app-debug.apk](./app/build/outputs/apk/debug/app-debug.apk). Build it using the [build instructions](#build-and-test) below; generated APKs are not committed to Git. It appears on the phone as **AntiHB (test)**. This is a working application, not a navigation demo. The owner chose a test APK for now; a permanent owner-signed release is a separate step.
 
 ### Option A: Install over USB from your Mac
 
@@ -93,9 +93,65 @@ Replace the example filename with the actual one. The backup is **not encrypted*
 
 ## Build and test
 
-Use JDK 21, the Android SDK, SDK platform 35 and the included Gradle wrapper. Set `sdk.dir` in the ignored [local.properties](./local.properties) to your SDK path, or set `ANDROID_HOME`.
+The project includes Gradle launchers for **Windows and macOS/Linux**; a separate Gradle installation is not needed. Use JDK 21, the Android SDK and SDK platform 35. Set `sdk.dir` in the ignored local properties file to your own SDK path, or set `ANDROID_HOME` as shown below. Never copy another computer's local properties file.
 
-On this Mac:
+### Windows (PowerShell)
+
+1. Install **Git for Windows**, a **JDK 21** distribution (for example Eclipse Temurin), and **Android Studio**.
+2. In Android Studio's **SDK Manager**, install:
+   - **Android SDK Platform 35** under SDK Platforms.
+   - **Android SDK Build-Tools 34.0.0** under SDK Tools > Show Package Details (the pinned Android Gradle Plugin uses this version).
+   - **Android SDK Platform-Tools** for phone installation.
+   Accept the SDK licenses when prompted. Note the **Android SDK Location** shown in SDK Manager; its usual value is `%LOCALAPPDATA%\Android\Sdk`.
+3. Open PowerShell and clone the project:
+
+   ```powershell
+   git clone https://github.com/zvezdanprotic-capgemini/gridhb.git
+   Set-Location gridhb
+   ```
+
+4. Configure this PowerShell session. **Replace the JDK example with your actual JDK installation folder**, and adjust the SDK path if yours differs:
+
+   ```powershell
+   $env:JAVA_HOME = "C:\path\to\jdk-21"
+   $env:ANDROID_HOME = "$env:LOCALAPPDATA\Android\Sdk"
+   & "$env:JAVA_HOME\bin\java.exe" -version
+   .\gradlew.bat --version
+   ```
+
+   Check that Java and the Gradle launcher report JDK 21. These environment settings last only for this terminal session.
+
+5. Build the APK and run the checks that do not need a phone or emulator:
+
+   ```powershell
+   .\gradlew.bat :app:assembleDebug
+   .\gradlew.bat :app:testDebugUnitTest :app:lintDebug
+   ```
+
+   The installable file is `app\build\outputs\apk\debug\app-debug.apk`. The first build needs internet access to download Gradle and dependencies.
+
+6. To run instrumented tests, use Android Studio's **Device Manager** to create and start an **Android 12 / API 31** emulator. Install a system image compatible with your Windows CPU (normally **x86_64** on Intel/AMD PCs, not the Mac's ARM64 image). Then run:
+
+   ```powershell
+   .\gradlew.bat :app:connectedDebugAndroidTest
+   ```
+
+   Use an isolated emulator with synthetic data, not a phone installation holding records you need.
+
+7. To install on your physical phone, enable USB debugging, connect and unlock it, then accept the trusted-computer prompt:
+
+   ```powershell
+   & "$env:ANDROID_HOME\platform-tools\adb.exe" devices
+   & "$env:ANDROID_HOME\platform-tools\adb.exe" -d install -r ".\app\build\outputs\apk\debug\app-debug.apk"
+   ```
+
+   Some phones require the manufacturer's Windows USB driver. If the phone is missing from `adb devices`, check the driver, cable and USB mode. Alternatively, copy the APK to the phone's Downloads folder using File Explorer and follow [Option B](#option-b-copy-the-apk-and-open-it-on-the-phone).
+
+**Signing on another computer:** Windows normally generates its own debug signing key. An APK signed with that key cannot update a Mac-built test installation signed with a different key. Use the original signing key through a secure local setup, or install an APK built by the original signing computer. **Do not uninstall the existing app to bypass a signature error**; its journal data would be deleted.
+
+You can also open the project folder directly in Android Studio on Windows. Set its **Gradle JDK** to JDK 21 and let it synchronize the project.
+
+### macOS
 
 ```sh
 export JAVA_HOME=$(/usr/libexec/java_home -v 21)
@@ -106,11 +162,13 @@ export ANDROID_HOME="$HOME/Library/Android/sdk"
 ./gradlew :app:connectedDebugAndroidTest
 ```
 
+On Linux, use the same `./gradlew` commands, with `JAVA_HOME` pointing to your JDK 21 installation and `ANDROID_HOME` to your Android SDK location (often `$HOME/Android/Sdk`).
+
 The build downloads development dependencies; the installed app itself works offline. Automated tests use synthetic data and the test application ID. Do not run instrumentation against a test installation containing records you want to keep.
 
 ## Verification and documentation
 
-The app has been exercised on an Android 12 emulator, including camera capture, actual Android file-picker backup and restore, pinch zoom, validation, editing and deletion. This does **not** substitute for checking your physical phone's camera, installation, USB transfer or accessibility.
+The app has been built and exercised on macOS with an Android 12 emulator, including camera capture, actual Android file-picker backup and restore, pinch zoom, validation, editing and deletion. The Windows instructions use the included Windows Gradle wrapper; execution on a Windows machine has not yet been verified. This does **not** substitute for checking your physical phone's camera, installation, USB transfer or accessibility.
 
 - [Business requirements](./documentation/BusinessRequirements.md)
 - [Architecture](./documentation/ArchitectureDesign.md)

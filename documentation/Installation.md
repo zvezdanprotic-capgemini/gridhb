@@ -16,6 +16,8 @@ The release build produces [app-release-unsigned.apk](../app/build/outputs/apk/r
 - For tests: an isolated Android 12 emulator with a camera. On this Mac the created AVD is `AntiHB_Test_API31`.
 - Set the SDK path in the ignored local properties file. Do not commit machine paths, signing keys or passwords.
 
+For Windows prerequisites, PowerShell environment setup, builds, tests and USB installation, follow [Windows (PowerShell) in the README](../README.md#windows-powershell). The commands below use macOS shell syntax.
+
 ```sh
 export JAVA_HOME=$(/usr/libexec/java_home -v 21)
 export ANDROID_HOME="$HOME/Library/Android/sdk"
