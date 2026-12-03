@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">AntiHB</string>
+    <string name="add_data">Add data</string>
+    <string name="add_food">Add food</string>
+    <string name="add_drinks">Add drinks</string>
+    <string name="add_heartburn">Add heartburn</string>
+    <string name="dashboard">Dashboard</string>
+    <string name="backup_restore">Backup and restore</string>
+    <string name="back">Back</string>
+</resources>

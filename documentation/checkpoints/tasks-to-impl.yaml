@@ -1,0 +1,277 @@
+metadata:
+  generated: "2026-12-03"
+  source_tasks: "documentation/ImplementationPlan.md"
+  last_updated: "2026-12-03"
+  scope: "Usable owner-selected test APK; full release acceptance remains open"
+summary:
+  total_tasks: 42
+  completed_tasks: 26
+  in_progress_tasks: 14
+  pending_tasks: 0
+  blocked_tasks: 2
+  completion_percentage: 61.9
+  test_apk_usable: true
+  release_ready: false
+verification:
+  build_passed: true
+  device: "AntiHB_Test_API31 Android 12 API 31 emulator"
+  test_results:
+    command: "./gradlew :app:testDebugUnitTest :app:connectedDebugAndroidTest :app:lintDebug :app:lintRelease :app:assembleDebug :app:assembleRelease"
+    passed: 38
+    failed: 0
+    skipped: 0
+  notes: "Grouped tests exercise core journeys and failures, not all 95 designed scenarios. Release output is unsigned; the test APK is signed and installable."
+tasks:
+  - task_id: T001
+    status: in-progress
+    description: "SDK tools and isolated API 31 emulator installed; physical phone not connected"
+    implementation:
+      files_changed: [{file: "local.properties"}]
+  - task_id: T002
+    status: completed
+    description: "Initialized Git and safe ignore rules"
+    implementation:
+      files_changed: [{file: ".gitignore"}]
+  - task_id: T003
+    status: completed
+    description: "Pinned single-module Android build and test dependencies"
+    implementation:
+      files_changed: [{file: "app/build.gradle.kts"}, {file: "gradle/libs.versions.toml"}, {file: "gradle/wrapper/gradle-wrapper.properties"}]
+  - task_id: T004
+    status: completed
+    description: "No network permission and explicit backup exclusions"
+    implementation:
+      files_changed: [{file: "app/src/main/AndroidManifest.xml"}, {file: "app/src/main/res/xml/data_extraction_rules.xml"}, {file: "app/src/main/res/xml/backup_rules.xml"}]
+  - task_id: T005
+    status: in-progress
+    description: "Injectable clock, zone, time events, repository and photos; isolated datasets and test containers. Full fake/failure matrix remains open"
+    implementation:
+      files_changed: [{file: "app/src/main/java/com/antihb/AppContainer.kt"}, {file: "app/src/sharedTest/java/com/antihb/testing/Datasets.kt"}]
+  - task_id: T006
+    status: completed
+    description: "Navigation, home and English locale; labels consolidated as documented in architecture"
+    implementation:
+      files_changed: [{file: "app/src/main/java/com/antihb/MainActivity.kt"}, {file: "app/src/main/java/com/antihb/ui/navigation/AppNavigation.kt"}, {file: "app/src/main/java/com/antihb/ui/home/HomeScreen.kt"}]
+  - task_id: T007
+    status: completed
+    description: "Two Room entities and exported version 1 schema"
+    implementation:
+      files_changed: [{file: "app/src/main/java/com/antihb/data/db/EntryEntities.kt"}, {file: "app/schemas/com.antihb.data.db.AppDatabase/1.json"}]
+  - task_id: T008
+    status: completed
+    description: "Validation, trimming and attack conflict rules"
+    implementation:
+      files_changed: [{file: "app/src/main/java/com/antihb/domain/EntryValidation.kt"}, {file: "app/src/main/java/com/antihb/domain/AttackOverlapRule.kt"}]
+  - task_id: T009
+    status: completed
+    description: "Transactional observable CRUD and overlap revalidation"
+    implementation:
+      files_changed: [{file: "app/src/main/java/com/antihb/data/EntryRepository.kt"}, {file: "app/src/main/java/com/antihb/data/db/EntryDao.kt"}]
+  - task_id: T010
+    status: completed
+    description: "Minute precision, DST boundaries and fixed formats"
+    implementation:
+      files_changed: [{file: "app/src/main/java/com/antihb/domain/CalendarRules.kt"}, {file: "app/src/main/java/com/antihb/domain/DateTimeFormats.kt"}]
+  - task_id: T011
+    status: in-progress
+    description: "Grouped validation and time tests pass; original parameter matrix not fully enumerated"
+    implementation:
+      files_changed: [{file: "app/src/test/java/com/antihb/domain/EntryRulesTest.kt"}]
+  - task_id: T012
+    status: in-progress
+    description: "Reopen, edit, delete, observation and conflict tests pass; all failure variants and future migration acceptance remain open"
+    implementation:
+      files_changed: [{file: "app/src/androidTest/java/com/antihb/data/StorageBackupTest.kt"}]
+  - task_id: T013
+    status: completed
+    description: "Shared saved-state consumption form and explicit operation errors"
+    implementation:
+      files_changed: [{file: "app/src/main/java/com/antihb/ui/entry/EntryForm.kt"}, {file: "app/src/main/java/com/antihb/ui/AppViewModel.kt"}]
+  - task_id: T014
+    status: completed
+    description: "Shared heartburn form with optional end and unselected severity"
+    implementation:
+      files_changed: [{file: "app/src/main/java/com/antihb/ui/entry/EntryForm.kt"}]
+  - task_id: T015
+    status: completed
+    description: "Native Monday-first date picker, 24-hour time, Now and DST adjustment"
+    implementation:
+      files_changed: [{file: "app/src/main/java/com/antihb/ui/entry/DateTimeInput.kt"}]
+  - task_id: T016
+    status: in-progress
+    description: "Consumption journeys connected and tested; full per-type/date parameter matrix remains"
+    implementation:
+      files_changed: [{file: "app/src/androidTest/java/com/antihb/ui/AppJourneysTest.kt"}]
+  - task_id: T017
+    status: in-progress
+    description: "Heartburn journeys and conflicts connected and tested; remaining date-picker combinations open"
+    implementation:
+      files_changed: [{file: "app/src/androidTest/java/com/antihb/ui/AppJourneysTest.kt"}]
+  - task_id: T018
+    status: in-progress
+    description: "Recreation, discard and failed-save retry pass; full shared form acceptance matrix remains"
+    implementation:
+      files_changed: [{file: "app/src/androidTest/java/com/antihb/ui/AppJourneysTest.kt"}]
+  - task_id: T019
+    status: completed
+    description: "CameraX capture, permission explanation and settings route"
+    implementation:
+      files_changed: [{file: "app/src/main/java/com/antihb/ui/camera/CameraScreen.kt"}, {file: "app/src/main/java/com/antihb/ui/entry/EntryForm.kt"}]
+  - task_id: T020
+    status: completed
+    description: "Private reduced oriented photos and post-commit cleanup"
+    implementation:
+      files_changed: [{file: "app/src/main/java/com/antihb/data/PhotoStore.kt"}, {file: "app/src/main/java/com/antihb/data/EntryRepository.kt"}]
+  - task_id: T021
+    status: in-progress
+    description: "Photo lifecycle, reduction, transaction failure and emulator capture pass; denial and physical-camera matrix remains"
+    implementation:
+      files_changed: [{file: "app/src/androidTest/java/com/antihb/data/StorageBackupTest.kt"}, {file: "app/src/androidTest/java/com/antihb/ui/AppJourneysTest.kt"}]
+  - task_id: T022
+    status: completed
+    description: "Daily counts, zero dates, future dates and end-date range"
+    implementation:
+      files_changed: [{file: "app/src/main/java/com/antihb/domain/DashboardData.kt"}]
+  - task_id: T023
+    status: completed
+    description: "Clipped intervals, points, future markers and minimum-target clustering"
+    implementation:
+      files_changed: [{file: "app/src/main/java/com/antihb/domain/TimelineData.kt"}]
+  - task_id: T024
+    status: completed
+    description: "Lazy selectable daily charts and empty state"
+    implementation:
+      files_changed: [{file: "app/src/main/java/com/antihb/ui/dashboard/DailyChart.kt"}, {file: "app/src/main/java/com/antihb/ui/navigation/AppNavigation.kt"}]
+  - task_id: T025
+    status: completed
+    description: "Day controls, pinch timeline, chooser and chronological list"
+    implementation:
+      files_changed: [{file: "app/src/main/java/com/antihb/ui/dashboard/DayView.kt"}, {file: "app/src/main/java/com/antihb/ui/dashboard/DayTimeline.kt"}]
+  - task_id: T026
+    status: completed
+    description: "Foreground minute, clock, date and zone refresh"
+    implementation:
+      files_changed: [{file: "app/src/main/java/com/antihb/data/TimeChangeMonitor.kt"}, {file: "app/src/main/java/com/antihb/ui/navigation/AppNavigation.kt"}]
+  - task_id: T027
+    status: in-progress
+    description: "Core DS1/DS2, window, clipping and layout tests pass; original parameter matrix remains"
+    implementation:
+      files_changed: [{file: "app/src/test/java/com/antihb/domain/DashboardTimelineTest.kt"}]
+  - task_id: T028
+    status: in-progress
+    description: "Dashboard, day, zoom, chooser and time refresh journeys pass; complete accessibility matrix remains"
+    implementation:
+      files_changed: [{file: "app/src/androidTest/java/com/antihb/ui/AppJourneysTest.kt"}]
+  - task_id: T029
+    status: completed
+    description: "Details, explicit photo errors, edit and confirmed delete"
+    implementation:
+      files_changed: [{file: "app/src/main/java/com/antihb/ui/entry/EntryDetails.kt"}, {file: "app/src/main/java/com/antihb/ui/entry/PhotoPreview.kt"}]
+  - task_id: T030
+    status: completed
+    description: "Prefilled edits and correct return navigation"
+    implementation:
+      files_changed: [{file: "app/src/main/java/com/antihb/ui/navigation/AppNavigation.kt"}, {file: "app/src/main/java/com/antihb/ui/entry/EntryForm.kt"}]
+  - task_id: T031
+    status: completed
+    description: "Time-aware End heartburn shortcut with preset end"
+    implementation:
+      files_changed: [{file: "app/src/main/java/com/antihb/domain/DashboardData.kt"}, {file: "app/src/main/java/com/antihb/ui/home/HomeScreen.kt"}]
+  - task_id: T032
+    status: in-progress
+    description: "Edit, delete and selected detail assertions pass; full photo-error and presentation matrix remains"
+    implementation:
+      files_changed: [{file: "app/src/androidTest/java/com/antihb/ui/AppJourneysTest.kt"}]
+  - task_id: T033
+    status: completed
+    description: "Versioned bounded snapshot archive with omitted-photo count"
+    implementation:
+      files_changed: [{file: "app/src/main/java/com/antihb/data/backup/BackupFormat.kt"}, {file: "app/src/main/java/com/antihb/data/backup/BackupService.kt"}]
+  - task_id: T034
+    status: completed
+    description: "Strict staged archive validation and transactional restore"
+    implementation:
+      files_changed: [{file: "app/src/main/java/com/antihb/data/backup/BackupService.kt"}]
+  - task_id: T035
+    status: completed
+    description: "System file pickers, unencrypted notice, confirmation and actual filename"
+    implementation:
+      files_changed: [{file: "app/src/main/java/com/antihb/ui/backup/BackupScreen.kt"}, {file: "app/src/main/java/com/antihb/ui/AppViewModel.kt"}]
+  - task_id: T036
+    status: in-progress
+    description: "Core archive, photo-byte, rollback and write-failure tests pass; full corrupt-file and capacity matrix remains"
+    implementation:
+      files_changed: [{file: "app/src/test/java/com/antihb/data/backup/BackupFormatTest.kt"}, {file: "app/src/androidTest/java/com/antihb/data/StorageBackupTest.kt"}]
+  - task_id: T037
+    status: completed
+    description: "Real system-picker export/restore and confirmation cancel/replace tested"
+    implementation:
+      files_changed: [{file: "app/src/androidTest/java/com/antihb/ui/AppJourneysTest.kt"}]
+  - task_id: T038
+    status: in-progress
+    description: "Automated suites and both lint/build variants pass; physical-phone and complete acceptance remain"
+    implementation:
+      files_changed: [{file: "documentation/TestCases.md"}]
+  - task_id: T039
+    status: in-progress
+    description: "Manifest and private-storage exclusions inspected; real cloud/device-transfer behavior unverified"
+    implementation:
+      files_changed: [{file: "app/src/main/res/xml/data_extraction_rules.xml"}, {file: "app/src/main/AndroidManifest.xml"}]
+  - task_id: T040
+    status: completed
+    description: "Owner-requested README and installation/signing/recovery guide"
+    implementation:
+      files_changed: [{file: "README.md"}, {file: "documentation/Installation.md"}]
+  - task_id: T041
+    status: blocked
+    description: "Owner explicitly chose test APK instead of owner-controlled release signing for now"
+  - task_id: T042
+    status: blocked
+    description: "Owner will install personally; physical-phone USB transfer/update acceptance unavailable"
+pending_tasks: []
+untracked_changes: []
+traceability_chain:
+  - {requirement: REQ-001, tasks: [T006, T035], files: ["app/src/main/java/com/antihb/ui/navigation/AppNavigation.kt"], status: complete}
+  - {requirement: REQ-002, tasks: [T006], files: ["app/src/main/java/com/antihb/ui/navigation/AppNavigation.kt"], status: complete}
+  - {requirement: REQ-003, tasks: [T007, T013], files: ["app/src/main/java/com/antihb/ui/entry/EntryForm.kt"], status: complete}
+  - {requirement: REQ-004, tasks: [T008, T013], files: ["app/src/main/java/com/antihb/domain/EntryValidation.kt"], status: complete}
+  - {requirement: REQ-005, tasks: [T019, T021], files: ["app/src/main/java/com/antihb/ui/camera/CameraScreen.kt"], status: partial}
+  - {requirement: REQ-006, tasks: [T007, T014], files: ["app/src/main/java/com/antihb/ui/entry/EntryForm.kt"], status: complete}
+  - {requirement: REQ-007, tasks: [T008, T014], files: ["app/src/main/java/com/antihb/domain/EntryValidation.kt"], status: complete}
+  - {requirement: REQ-008, tasks: [T010, T015], files: ["app/src/main/java/com/antihb/ui/entry/DateTimeInput.kt"], status: complete}
+  - {requirement: REQ-009, tasks: [T008], files: ["app/src/main/java/com/antihb/domain/EntryValidation.kt"], status: complete}
+  - {requirement: REQ-010, tasks: [T009, T030], files: ["app/src/main/java/com/antihb/data/EntryRepository.kt"], status: complete}
+  - {requirement: REQ-011, tasks: [T009, T029], files: ["app/src/main/java/com/antihb/ui/entry/EntryDetails.kt"], status: complete}
+  - {requirement: REQ-012, tasks: [T024], files: ["app/src/main/java/com/antihb/ui/navigation/AppNavigation.kt"], status: complete}
+  - {requirement: REQ-013, tasks: [T022, T024], files: ["app/src/main/java/com/antihb/ui/dashboard/DailyChart.kt"], status: complete}
+  - {requirement: REQ-014, tasks: [T022, T024], files: ["app/src/main/java/com/antihb/ui/dashboard/DailyChart.kt"], status: complete}
+  - {requirement: REQ-015, tasks: [T022], files: ["app/src/main/java/com/antihb/domain/DashboardData.kt"], status: complete}
+  - {requirement: REQ-016, tasks: [T024], files: ["app/src/main/java/com/antihb/ui/dashboard/DailyChart.kt"], status: complete}
+  - {requirement: REQ-017, tasks: [T023, T025], files: ["app/src/main/java/com/antihb/ui/dashboard/DayTimeline.kt"], status: complete}
+  - {requirement: REQ-018, tasks: [T022, T023], files: ["app/src/main/java/com/antihb/domain/TimelineData.kt"], status: complete}
+  - {requirement: REQ-019, tasks: [T023, T026], files: ["app/src/main/java/com/antihb/domain/TimelineData.kt"], status: complete}
+  - {requirement: REQ-020, tasks: [T029, T030], files: ["app/src/main/java/com/antihb/ui/entry/EntryDetails.kt"], status: complete}
+  - {requirement: REQ-021, tasks: [T024], files: ["app/src/main/java/com/antihb/ui/navigation/AppNavigation.kt"], status: complete}
+  - {requirement: REQ-022, tasks: [T007, T009, T020, T041], files: ["app/src/main/java/com/antihb/data/db/AppDatabase.kt"], status: partial}
+  - {requirement: REQ-023, tasks: [T004, T039], files: ["app/src/main/AndroidManifest.xml"], status: partial}
+  - {requirement: REQ-024, tasks: [T010, T015, T026], files: ["app/src/main/java/com/antihb/domain/CalendarRules.kt"], status: complete}
+  - {requirement: REQ-025, tasks: [T009, T019, T034], files: ["app/src/main/java/com/antihb/ui/AppViewModel.kt"], status: partial}
+  - {requirement: REQ-026, tasks: [T031], files: ["app/src/main/java/com/antihb/domain/DashboardData.kt"], status: complete}
+  - {requirement: REQ-027, tasks: [T008, T009], files: ["app/src/main/java/com/antihb/domain/AttackOverlapRule.kt"], status: complete}
+  - {requirement: REQ-028, tasks: [T020, T021], files: ["app/src/main/java/com/antihb/data/PhotoStore.kt"], status: partial}
+  - {requirement: REQ-029, tasks: [T013, T014, T030], files: ["app/src/main/java/com/antihb/ui/entry/EntryForm.kt"], status: complete}
+  - {requirement: REQ-030, tasks: [T024], files: ["app/src/main/java/com/antihb/ui/dashboard/DailyChart.kt"], status: complete}
+  - {requirement: REQ-031, tasks: [T023, T025], files: ["app/src/main/java/com/antihb/ui/dashboard/DayTimeline.kt"], status: complete}
+  - {requirement: REQ-032, tasks: [T025], files: ["app/src/main/java/com/antihb/ui/dashboard/DayView.kt"], status: complete}
+  - {requirement: REQ-033, tasks: [T033, T035, T042], files: ["app/src/main/java/com/antihb/data/backup/BackupService.kt"], status: partial}
+  - {requirement: REQ-034, tasks: [T034, T035, T042], files: ["app/src/main/java/com/antihb/data/backup/BackupService.kt"], status: partial}
+  - {requirement: REQ-035, tasks: [T006, T010, T015], files: ["app/src/main/java/com/antihb/domain/DateTimeFormats.kt"], status: complete}
+  - {requirement: REQ-036, tasks: [T024, T025, T038], files: ["app/src/main/java/com/antihb/ui/dashboard/DayView.kt"], status: partial}
+validation:
+  passed: false
+  errors: []
+  warnings:
+    - "Core app is implemented and tested; all 95 designed scenarios are not claimed passed."
+    - "Physical-phone, full accessibility, permission and failure matrices remain open."
+  blocking_issues:
+    - "Owner-signed permanent release and physical-phone acceptance deferred by owner."
